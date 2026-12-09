@@ -1,11 +1,18 @@
 package dev.lolihub.hideplayer.core;
 
 import dev.lolihub.hideplayer.HidePlayer;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
 
 public class PlayerCapability {
+    private static final Identifier HIDE_SYSTEM_MESSAGE = Identifier.fromNamespaceAndPath(HidePlayer.MOD_ID, "hide/systemmessage");
+    private static final Identifier HIDE_IN_GAME = Identifier.fromNamespaceAndPath(HidePlayer.MOD_ID, "hide/ingame");
+    private static final Identifier HIDE_STATUS_AND_QUERY = Identifier.fromNamespaceAndPath(HidePlayer.MOD_ID, "hide/statusandquery");
+    private static final Identifier HIDE_SCOREBOARD = Identifier.fromNamespaceAndPath(HidePlayer.MOD_ID, "hide/scoreboard");
+    private static final Identifier HIDE_LOCATOR_BAR = Identifier.fromNamespaceAndPath(HidePlayer.MOD_ID, "hide/locatorbar");
+    private static final Identifier PRIVILEGE_SEE_HIDDEN_PLAYER = Identifier.fromNamespaceAndPath(HidePlayer.MOD_ID, "privilege/seehiddenplayer");
+
     static class HideFrom {
         boolean systemMessage = false;
 
@@ -63,12 +70,12 @@ public class PlayerCapability {
 
     public void flush() {
         if (this.player != null) {
-            this.hideFrom.systemMessage = Permissions.check(this.player, "hideplayer.hide.systemmessage");
-            this.hideFrom.inGame = Permissions.check(this.player, "hideplayer.hide.ingame");
-            this.hideFrom.statusAndQuery = Permissions.check(this.player, "hideplayer.hide.statusandquery");
-            this.hideFrom.scoreBoard = Permissions.check(this.player, "hideplayer.hide.scoreboard");
-            this.hideFrom.locatorBar = Permissions.check(this.player, "hideplayer.hide.locatorbar");
-            this.privilege.canSeeHiddenPlayer = Permissions.check(this.player, "hideplayer.privilege.seehiddenplayer", PermissionLevel.GAMEMASTERS);
+            this.hideFrom.systemMessage = this.player.checkPermission(HIDE_SYSTEM_MESSAGE, false);
+            this.hideFrom.inGame = this.player.checkPermission(HIDE_IN_GAME, false);
+            this.hideFrom.statusAndQuery = this.player.checkPermission(HIDE_STATUS_AND_QUERY, false);
+            this.hideFrom.scoreBoard = this.player.checkPermission(HIDE_SCOREBOARD, false);
+            this.hideFrom.locatorBar = this.player.checkPermission(HIDE_LOCATOR_BAR, false);
+            this.privilege.canSeeHiddenPlayer = this.player.checkPermission(PRIVILEGE_SEE_HIDDEN_PLAYER, PermissionLevel.GAMEMASTERS);
         }
         if (this.hideFrom.scoreBoard) {
             HidePlayer.getVisibilityManager().getScoreBoardCache().add(this.player.getGameProfile().name());
