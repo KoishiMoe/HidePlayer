@@ -88,10 +88,10 @@ jobs:
 
       - name: Publish Release
         if: ${{ (github.event_name != 'pull_request' && (github.event.inputs.release == 'true' || (env.COMMIT_AUTHOR == 'KoishiMoe' && env.VERIFIED == 'true' && contains(github.event.head_commit.message, '[release]')))) || (github.event_name == 'workflow_dispatch' && github.event.inputs.release == 'true') }}
-        uses: Kir-Antipov/mc-publish@995edadc13559a8b28d0b7e6571229f067ec7659
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419
         with:
           # Only include this section if you wish to publish
           # your assets on GitHub.
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          github-tag: "v${{ env.version }}-26.1"
-          name: "Release v${{ env.version }} for 26.1"
+          github-tag: "v${{ env.version }}-26.4"
+          name: "Release v${{ env.version }} for 26.4"
